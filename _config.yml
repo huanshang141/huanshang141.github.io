@@ -81,7 +81,9 @@ meta_generator: true
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
 ## updated_option supports 'mtime', 'date', 'empty'
-updated_option: 'mtime'
+## 必须取 'date'：Actions 每次 checkout 出来的文件 mtime 都等于构建那一刻，
+## 取 'mtime' 会导致每 push 一次，全站每篇文章的「更新于」都变成今天
+updated_option: 'date'
 
 # Pagination
 ## Set per_page to 0 to disable pagination
