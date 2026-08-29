@@ -1,0 +1,140 @@
+name: Deploy
+
+on:
+  # 主路径：写完文章 push 到 main 即发布
+  push:
+    branches:
+      - main
+  # 备用路径：不改内容也要重跑时用（服务器重装后重推、rsync 失败后重试）
+  workflow_dispatch:
+
+# 最小权限原则：默认只读，写权限在具体 job 上单独授予
+permissions:
+  contents: read
+
+# Pages 部署排队而非互相取消：后一次构建必须完整覆盖前一次
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------
+  # 构建：全站只有这一处产出 public/
+  # ---------------------------------------------------------------
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Butterfly 是 git submodule，不递归拉取会导致构建时找不到主题
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          # 与本地预览环境保持一致（本地用 nvm 装 22 LTS）
+          node-version: '22'
+          cache: npm
+
+      # npm ci 而非 npm install：严格按 package-lock.json 装，
+      # 保证 Actions 的产物与本地 hexo server 所见一致
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npx hexo generate
+
+      # 产物校验：残缺的 public/ 一旦带 --delete 推上去，线上会被清空。
+      # 这里先把关，宁可让这一步失败、线上停在上一版
+      - name: Verify artifact
+        run: |
+          set -euo pipefail
+          test -f public/index.html || { echo "ERROR: public/index.html 不存在"; exit 1; }
+          count=$(find public -type f | wc -l)
+          echo "产物文件数: $count"
+          if [ "$count" -lt 10 ]; then
+            echo "ERROR: 产物文件数过少，判定为构建异常，拒绝继续部署"
+            exit 1
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      # 给 Pages 的那一份（tar 打包，deploy-pages 专用）
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+      # 给境内服务器 rsync 的那一份（普通目录 artifact）
+      - name: Upload artifact for server deploy
+        uses: actions/upload-artifact@v7
+        with:
+          name: public
+          path: public/
+
+  # ---------------------------------------------------------------
+  # 境外入口：GitHub Pages
+  # ---------------------------------------------------------------
+  deploy-pages:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # 发布到 Pages
+      id-token: write # 校验部署来源
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  # ---------------------------------------------------------------
+  # 境内入口：腾讯云 Caddy
+  # 未配置 SSH_HOST 时整个 job 跳过，不影响 Pages
+  # 启用方法见 docs/adr/0002 与仓库 README
+  # ---------------------------------------------------------------
+  deploy-server:
+    needs: build
+    if: ${{ secrets.SSH_HOST != '' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: tencent-cloud
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: public
+          path: public
+
+      # 与 build 里的校验同源：下载回来的产物同样可能不完整
+      - name: Guard before rsync --delete
+        run: |
+          set -euo pipefail
+          test -f public/index.html || { echo "ERROR: public/index.html 不存在"; exit 1; }
+          count=$(find public -type f | wc -l)
+          echo "待同步文件数: $count"
+          if [ "$count" -lt 10 ]; then
+            echo "ERROR: 文件数过少，拒绝执行带 --delete 的 rsync，线上保持上一版"
+            exit 1
+          fi
+
+      - name: Prepare SSH key
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.ssh"
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+          HOST="${{ secrets.SSH_HOST }}"
+          echo "SSH_TARGET_HOST=${HOST##*@}" >> "$GITHUB_ENV"
+          ssh-keyscan -H -p "${{ secrets.SSH_PORT || '22' }}" "${HOST##*@}" >> "$HOME/.ssh/known_hosts"
+
+      - name: Rsync to server
+        run: |
+          set -euo pipefail
+          rsync -avz --delete \
+            -e "ssh -i $HOME/.ssh/deploy_key -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=yes" \
+            public/ "${{ secrets.SSH_HOST }}:${{ secrets.REMOTE_DIR }}/"
