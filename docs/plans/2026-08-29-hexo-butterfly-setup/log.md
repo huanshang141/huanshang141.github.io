@@ -58,4 +58,15 @@ Commit: 517cd96 · 已跟踪 11 个文件，node_modules 与 public 已被 .giti
 - Contract 达成: 布局/主题色/彩带/烟花/打字机/加载/灯箱/封面/懒加载/每页 6 篇（页数在 1.4 的站点配置）/菜单五项/四开关/CJK 三件套/移动端降级 ✓；三项「先取其一」：medium_zoom、烟花、darker
 - 备注: 副标题文案未定（设计第八节需用户填），`subtitle.sub` 先放占位文案；「关于」页超出 Touch 清单但为菜单五项（契约 4.10 Verify 要求页面可点开）所必需，随本任务入库
 
-Commit: 见下方 git 记录（Task 1.3）
+Commit: ecbc6e6（Task 1.3）
+
+## 2026-08-29 · Task 1.4 完成
+
+- Tried:   改 `_config.yml`（url/root/permalink/language/timezone/每页 6 篇/feed）+ `npm install hexo-generator-feed` + 重新构建跑 Verify
+- Result:  passed — 五字段输出 `url: https://huanshang141.github.io/`、`root: /`、`permalink: posts/:title/`、`language: zh-CN`、`timezone: 'Asia/Shanghai'`；产物 `lang="zh-CN"`；CSS 引用 `href="/css/index.css"`（根路径，非 ./css/）；`public/atom.xml` 存在；`/archives/`、`/categories/`、`/tags/`、`/about/` 四个页面产物齐全；inject 的 cjk-typography.css 与 pace.min.js 已注入 index.html
+- 坑:      **首次 Verify 时 `/categories/` 与 `/tags/` 没有产物**——hexo-generator-category/tag 只按实际分类/标签建页，Butterfly 的聚合页需要手工 `hexo new page categories/tags` 并在 front matter 写 `type: categories/tags`，主题才会渲染对应页面。这是 4.10 Verify（三个地址可访问）暴露的，补建后通过
+- Convention: hexo-generator-feed 属 1.3 契约的「RSS 开关」，但插件配置只能写站点 `_config.yml`（1.3 的 Touch 清单不含它），故插件安装与 feed 配置随 1.4 入库；categories/tags 两个页面同理随 1.4 入库
+- Contract 达成: url ✓ / root: / ✓ / permalink: posts/:title/ ✓ / language: zh-CN ✓ / timezone: Asia/Shanghai ✓ / 产物根路径结构 ✓；每页 6 篇与封面图、懒加载配套（index_generator.per_page=6、per_page=6）
+- 备注: 站点 title 与 author 仍是骨架默认值（Hexo / John Doe），设计第八节标注需用户填，本次不代填
+
+Commit: 见下方 git 记录（Task 1.4）
