@@ -94,12 +94,13 @@ jobs:
 
   # ---------------------------------------------------------------
   # 境内入口：腾讯云 Caddy
-  # 未配置 SSH_HOST 时整个 job 跳过，不影响 Pages
-  # 启用方法见 docs/adr/0002 与仓库 README
+  # 开关用仓库变量 DEPLOY_TO_SERVER，不用 secrets：
+  # secrets 上下文在 jobs.<job_id>.if 里不可用（GitHub 上下文可用性表），
+  # 写在这里会导致整个工作流编译失败、一个 job 都不生成
   # ---------------------------------------------------------------
   deploy-server:
     needs: build
-    if: ${{ secrets.SSH_HOST != '' }}
+    if: ${{ vars.DEPLOY_TO_SERVER == 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: tencent-cloud

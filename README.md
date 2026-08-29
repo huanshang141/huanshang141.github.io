@@ -83,7 +83,9 @@ Settings → Secrets and variables → Actions：
 | `REMOTE_DIR` | `/opt/site/public` |
 | `SSH_PORT` | 可选，默认 22 |
 
-`SSH_HOST` 一填，`deploy-server` 这个 job 自动开始干活；不填则整个 job 跳过。
+开关是仓库**变量**（不是 Secret）：Settings → Secrets and variables → Actions → **Variables** 加一项 `DEPLOY_TO_SERVER` = `true`，`deploy-server` 这个 job 才开始干活；不设则整个 job 跳过。
+
+> 开关为什么不能做成 Secret：`secrets` 上下文在 `jobs.<job_id>.if` 里不可用（见 GitHub 官方「Contexts → Context availability」表）。写进去会让**整个工作流编译失败、一个 job 都不生成**——现象是 run 0 秒结束、0 个 job、注册名显示成文件路径而不是 `name:`。排查时极易误判成主题或依赖问题。
 
 两个部署 job 相互独立：rsync 挂了只是境内停在上一版，Pages 照常更新（反向不成立，见设计文档 4.5）。rsync 带 `--delete`，前置有产物校验——文件数少于 10 就拒绝同步，避免残缺产物把线上清空。
 
