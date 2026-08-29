@@ -94,18 +94,22 @@ jobs:
 
   # ---------------------------------------------------------------
   # 境内入口：腾讯云 Caddy
-  # 开关用仓库变量 DEPLOY_TO_SERVER，不用 secrets：
-  # secrets 上下文在 jobs.<job_id>.if 里不可用（GitHub 上下文可用性表），
-  # 写在这里会导致整个工作流编译失败、一个 job 都不生成
+  # 开关：SSH_HOST 这个 Secret 配了就自动干活，没配就整条跳过
+  # 注意 secrets 上下文在 jobs.<job_id>.if 里不可用（GitHub 上下文可用性表），
+  # 写进 job 级 if 会让整个工作流编译失败、一个 job 都不生成。
+  # 因此这里走 jobs.<job_id>.env（可读 secrets）→ steps.if（可读 env）中转
   # ---------------------------------------------------------------
   deploy-server:
     needs: build
-    if: ${{ vars.DEPLOY_TO_SERVER == 'true' }}
     runs-on: ubuntu-latest
-    environment:
-      name: tencent-cloud
+    env:
+      ENABLED: ${{ secrets.SSH_HOST != '' }}
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+      REMOTE_DIR: ${{ secrets.REMOTE_DIR }}
     steps:
       - name: Download artifact
+        if: env.ENABLED == 'true'
         uses: actions/download-artifact@v8
         with:
           name: public
@@ -113,6 +117,7 @@ jobs:
 
       # 与 build 里的校验同源：下载回来的产物同样可能不完整
       - name: Guard before rsync --delete
+        if: env.ENABLED == 'true'
         run: |
           set -euo pipefail
           test -f public/index.html || { echo "ERROR: public/index.html 不存在"; exit 1; }
@@ -124,18 +129,24 @@ jobs:
           fi
 
       - name: Prepare SSH key
+        if: env.ENABLED == 'true'
         run: |
           set -euo pipefail
           mkdir -p "$HOME/.ssh"
           printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > "$HOME/.ssh/deploy_key"
           chmod 600 "$HOME/.ssh/deploy_key"
-          HOST="${{ secrets.SSH_HOST }}"
-          echo "SSH_TARGET_HOST=${HOST##*@}" >> "$GITHUB_ENV"
-          ssh-keyscan -H -p "${{ secrets.SSH_PORT || '22' }}" "${HOST##*@}" >> "$HOME/.ssh/known_hosts"
+          ssh-keyscan -H -p "$SSH_PORT" "${SSH_HOST##*@}" >> "$HOME/.ssh/known_hosts"
 
       - name: Rsync to server
+        if: env.ENABLED == 'true'
         run: |
           set -euo pipefail
+          # REMOTE_DIR 为空会让目标变成 user@host:/ ，配合 --delete 后果严重
+          if [ -z "$REMOTE_DIR" ]; then
+            echo "ERROR: REMOTE_DIR 为空，拒绝执行 rsync"
+            exit 1
+          fi
+          echo "目标: ${SSH_HOST}:${REMOTE_DIR}/"
           rsync -avz --delete \
-            -e "ssh -i $HOME/.ssh/deploy_key -p ${{ secrets.SSH_PORT || '22' }} -o StrictHostKeyChecking=yes" \
-            public/ "${{ secrets.SSH_HOST }}:${{ secrets.REMOTE_DIR }}/"
+            -e "ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes" \
+            public/ "${SSH_HOST}:${REMOTE_DIR}/"
