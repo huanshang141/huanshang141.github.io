@@ -1,0 +1,85 @@
+# ============================================================
+# Butterfly 主题配置（站点级覆盖，Task 1.3 · 华丽档）
+# 铁律：绝不修改 themes/butterfly/ 下的任何文件，定制只写本文件
+# 键名与 Butterfly 736a155（5.5.5-23）的主题 _config.yml 对齐
+# ============================================================
+
+# ---------- 导航菜单（设计 4.10：五项，友链不加） ----------
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  分类: /categories/ || fas fa-folder-open
+  标签: /tags/ || fas fa-tags
+  关于: /about/ || fas fa-address-card
+
+# ---------- 布局：卡片式、圆角、双栏（设计 4.4） ----------
+index_layout: 3 # 封面与信息左右交替的卡片式
+rounded_corners_ui: true
+aside:
+  enable: true # 双栏：带侧边栏
+  mobile: true
+
+# ---------- 主题色：亮暗双套，跟随系统自动切换 ----------
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: 1 # 跟随系统；系统不支持暗色时按 18 点-6 点切换
+
+# ---------- 背景：动态彩带（飘动彩带） ----------
+# 移动端降级：mobile: false 窄屏关闭（铁律 2）
+canvas_fluttering_ribbon:
+  enable: true
+  mobile: false
+
+# ---------- 鼠标点击特效：烟花（烟花/爱心/文字三选一，先取烟花） ----------
+# 移动端降级：mobile: false 窄屏关闭（铁律 2）
+fireworks:
+  enable: true
+  zIndex: 9999
+  mobile: false
+
+# ---------- 标题：打字机效果（首页副标题） ----------
+# 副标题文案未定（设计第八节：需用户填），先放占位，看到效果后替换
+subtitle:
+  enable: true
+  effect: true
+  source: false
+  sub:
+    - 这里是副标题占位文案，待替换
+
+# ---------- 加载：预加载动画 + 进度条 ----------
+# 主题的 preloader.source 二选一（1=全屏动画，2=pace 进度条），
+# 进度条通过下方 inject 单独补挂 pace，两者同时生效，不改主题文件
+preloader:
+  enable: true
+  source: 1 # 全屏预加载动画
+
+# ---------- 图片：灯箱（二选一先取 medium_zoom）、封面图、懒加载 ----------
+# 封面图 + 懒加载 + 首页每页 6 篇是配套参数（铁律 3），页数在站点 _config.yml
+lightbox: medium_zoom
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+lazyload:
+  enable: true
+  field: site
+
+# ---------- 代码块：高亮主题、复制按钮、语言标签、折叠展开 ----------
+# 高亮主题先取 darker，待看到实际效果再调（设计第八节）
+code_blocks:
+  theme: darker
+  copy: true
+  language: true
+  shrink: false # 提供折叠按钮，默认展开
+
+# ---------- 中文排版三件套（设计 4.11） ----------
+# CSS 写在站点 source/css/，经 inject 引入；不进主题目录
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/cjk-typography.css">
+    # pace 进度条样式（配合 preloader 全屏动画）
+    - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/themes/blue/pace-theme-minimal.min.css">
+  bottom:
+    # pace 进度条脚本
+    - <script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script>

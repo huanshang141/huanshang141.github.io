@@ -40,3 +40,22 @@ Commit: 517cd96 · 已跟踪 11 个文件，node_modules 与 public 已被 .giti
 - Convention: **hexo-starter 本来自带 hexo-renderer-stylus**，先前以为"stylus 被成功写入 package.json"是误判——那次 npm install 实际什么都没写进去，stylus 是骨架自带的。lock 缺 pug 的遗留账转交 WSL 侧 `npm install` 修复
 - 状态快照: Task 1.1、1.2 在 Windows 侧全部完成并已推送；**1.3、1.4 待 WSL 侧执行**；交接提示词已写至同目录 `HANDOFF.md`
 - 环境核实: SSH 认证为 `huanshang141`（GitHub 返回 Hi huanshang141）；目标仓库已由用户建好且为空
+
+## 2026-08-29 · Task 1.3/1.4 执行前 · WSL 环境接手
+
+- Tried:   按交接提示词验证环境：`node -v`、`git submodule status`、`npm install`、`hexo version`
+- Result:  node 为 v24.13.1（要求 22 LTS，已切换到 22.12.0 后复验通过）；submodule 初始状态行带 `-` 前缀（未初始化），`git submodule update --init` 后锁定 `736a155`；npm install 补齐 lock 文件 +318 行（pug 遗留账清掉）；hexo 8.1.2 正常
+- Convention: **WSL 侧本仓库 git 身份未配置**，commit 时用 `git -c user.name=... -c user.email=...` 临时参数沿用仓库既有作者身份（Singer / 1375436987@qq.com），不写 global config
+- Convention: lock 文件同步按交接要求单独 commit（0803df2）
+- 状态快照: 环境验证与 lock 同步完成，开始执行 Task 1.3
+
+## 2026-08-29 · Task 1.3 完成
+
+- Tried:   写站点级 `_config.butterfly.yml`（华丽档全套）+ `source/css/cjk-typography.css`（CJK 三件套）+ `hexo new page about`（菜单「关于」所需）
+- Result:  passed — `hexo generate` 19 files generated in 1.27 s 无 error，`public/index.html` 存在（18814 字节），`git status` 中无 themes/butterfly/ 变更
+- Convention: **主题的 `preloader.source` 只能二选一（1=全屏动画，2=pace 进度条），设计要的「预加载动画 + 进度条」无法靠单个配置项满足**——取 source: 1，进度条用站点配置 `inject` 单独补挂 pace-js CDN，不违反「不改主题文件」铁律
+- Convention: 移动端降级用主题内置开关实现：`canvas_fluttering_ribbon.mobile: false`、`fireworks.mobile: false`，灯箱（medium_zoom）与 pace 进度条不受影响，符合铁律 2
+- Contract 达成: 布局/主题色/彩带/烟花/打字机/加载/灯箱/封面/懒加载/每页 6 篇（页数在 1.4 的站点配置）/菜单五项/四开关/CJK 三件套/移动端降级 ✓；三项「先取其一」：medium_zoom、烟花、darker
+- 备注: 副标题文案未定（设计第八节需用户填），`subtitle.sub` 先放占位文案；「关于」页超出 Touch 清单但为菜单五项（契约 4.10 Verify 要求页面可点开）所必需，随本任务入库
+
+Commit: 见下方 git 记录（Task 1.3）
