@@ -7,7 +7,7 @@ tags:
   - 图床
 categories:
   - 建站记录
-cover: https://pub-615a70ca722f4b4f8b1bfcb0b5fc0942.r2.dev/2026/08/c15e076680dafa0fc1119f6e1690f2cb.png
+cover: https://pub-615a70ca722f4b4f8b1bfcb0b5fc0942.r2.dev/2026/08/30/a9c7a7dfa9c4c1bca029ebf76dcf5b57.webp
 description: 第一篇正式文章。它要验证的是一件事——图片不在仓库里、不进构建产物、也不经过服务器，页面打开时它还能正常出现。
 ---
 
@@ -24,7 +24,7 @@ description: 第一篇正式文章。它要验证的是一件事——图片不�
 
 ## 下面这张图走的是完整链路
 
-![第一张上传到 R2 的图](https://pub-615a70ca722f4b4f8b1bfcb0b5fc0942.r2.dev/2026/08/c15e076680dafa0fc1119f6e1690f2cb.png)
+![第一张上传到 R2 的图](https://pub-615a70ca722f4b4f8b1bfcb0b5fc0942.r2.dev/2026/08/30/a9c7a7dfa9c4c1bca029ebf76dcf5b57.webp)
 
 点一下这张图，会触发灯箱（medium_zoom）放大。如果灯箱没反应，说明主题配置里的 `lightbox` 没生效；如果图裂了，说明 R2 那条链断了——两种失败的排查方向完全不同。
 
