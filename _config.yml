@@ -3,11 +3,11 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Hexo # 站点标题未定（设计第八节需用户填）
+title: 某张画卷
 subtitle: ''
 description: ''
 keywords:
-author: John Doe # 作者名未定（设计第八节需用户填）
+author: singer
 language: zh-CN
 timezone: 'Asia/Shanghai'
 

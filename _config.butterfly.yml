@@ -18,6 +18,9 @@ rounded_corners_ui: true
 aside:
   enable: true # 双栏：带侧边栏
   mobile: true
+  card_author:
+    button:
+      link: https://github.com/huanshang141
 
 # ---------- 主题色：亮暗双套，跟随系统自动切换 ----------
 darkmode:
@@ -39,13 +42,23 @@ fireworks:
   mobile: false
 
 # ---------- 标题：打字机效果（首页副标题） ----------
-# 副标题文案未定（设计第八节：需用户填），先放占位，看到效果后替换
 subtitle:
   enable: true
   effect: true
   source: false
   sub:
-    - 这里是副标题占位文案，待替换
+    - 拙山尽，抑或拙山尽起
+
+# ---------- 头像（侧栏） ----------
+# 注意：R2 的 *.cloudflarestorage.com 端点需要签名，页面加载不了；
+# 必须用公开交付域名 pub-*.r2.dev（同一张图，已实测 200）
+avatar:
+  img: https://pub-615a70ca722f4b4f8b1bfcb0b5fc0942.r2.dev/2026/09/06/1afe2c1a49a78dea88dfb8b9faca4aa2.webp
+  effect: false
+
+# ---------- 社交链接 ----------
+social:
+  fab fa-github: https://github.com/huanshang141 || GitHub || '#24292e'
 
 # ---------- 加载：预加载动画 + 进度条 ----------
 # 主题的 preloader.source 二选一（1=全屏动画，2=pace 进度条），
