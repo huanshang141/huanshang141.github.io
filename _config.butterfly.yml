@@ -28,10 +28,10 @@ darkmode:
   button: true
   autoChangeMode: 1 # 跟随系统；系统不支持暗色时按 18 点-6 点切换
 
-# ---------- 背景：动态彩带（飘动彩带） ----------
-# 移动端降级：mobile: false 窄屏关闭（铁律 2）
+# ---------- 背景：动态彩带 ----------
+# 已关闭（水墨讲留白，飘带偏卡通）；铁律 2 的移动端降级随开关一起失效
 canvas_fluttering_ribbon:
-  enable: true
+  enable: false
   mobile: false
 
 # ---------- 鼠标点击特效：烟花（烟花/爱心/文字三选一，先取烟花） ----------
@@ -122,12 +122,25 @@ theme_color:
   meta_theme_color_light: "#f6f8f7"
   meta_theme_color_dark: "#0d1210"
 
+# ---------- 水墨风格：排版与分隔（2026-09-06 定稿） ----------
+# 段落两端对齐（书版感，配合 inkwash-theme.css 的首行缩进两字符）
+text_align_justify: true
+
+# 分隔线图标：默认是剪刀（\f0c4），换墨滴
+hr_icon:
+  enable: true
+  icon: '\f043'
+
 # ---------- 中文排版三件套（设计 4.11） ----------
 # CSS 写在站点 source/css/，经 inject 引入；不进主题目录
 inject:
   head:
     - <link rel="stylesheet" href="/css/cjk-typography.css">
     - <link rel="stylesheet" href="/css/inkwash-theme.css">
+    # 书法字体（按 unicode-range 分片，只加载页面用到的字形分片）
+    # 霞鹜文楷屏显版：站名与标题；马善政毛笔楷书：首屏副标题
+    - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css">
+    - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5.2.5/400.css">
     # pace 进度条样式（配合 preloader 全屏动画）
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/themes/blue/pace-theme-minimal.min.css">
   bottom:
