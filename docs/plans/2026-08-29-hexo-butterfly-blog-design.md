@@ -192,7 +192,12 @@ Cloudflare R2 存图片，PicGo 负责上传。**原稿放项目根的 `images-o
 
 ### 4.8 草稿与版本策略
 
-**草稿用 Hexo 的 draft 机制。** front matter 写 `draft: true`，本地用 `hexo server --draft` 预览，推上去也不会被渲染。不用分支隔离——那要多维护一套合并流程，对这个体量是过度设计。仓库私有，草稿即使推上去也只在自己仓库里。
+**草稿用 Hexo 的 draft 机制。** 本地用 `hexo server --draft` 预览，推上去也不会被渲染。不用分支隔离——那要多维护一套合并流程，对这个体量是过度设计。仓库私有，草稿即使推上去也只在自己仓库里。
+
+> **勘误（2026-09-06 实测）。** 本节初稿写的「front matter 写 `draft: true`」经实测**无效**——该写法不会阻止文章发布。Hexo 实际可用的草稿机制有两种，均已实测通过：
+> 1. 文件放 `source/_drafts/` 目录（Hexo 原生机制，`hexo new draft <标题>` 即落在此处），默认不渲染；
+> 2. 文章 front matter 写 `published: false`。
+> 验证细节见 [验证报告](2026-09-06-verification-report.md) 第 7 项。
 
 **将来要处理的一件事。** Education 到期若转公开仓库，草稿会随 git 历史一起暴露。届时在意的话用 `git filter-repo` 清一遍历史，现在不用管。
 
@@ -288,6 +293,8 @@ pre, code, kbd, samp {
 
 ## 六、验证
 
+> **2026-09-06 已执行完毕**，逐项实测结果见 [验证报告](2026-09-06-verification-report.md)。
+
 | 阶段 | 验证动作 | 通过条件 |
 |---|---|---|
 | 本地 | `hexo server` 打开 localhost:4000 | 首页、文章页、暗色切换、灯箱、彩带均正常 |
@@ -314,14 +321,14 @@ pre, code, kbd, samp {
 | 步 | 动作 | 状态 | ADR |
 |---|---|---|---|
 | 1 | 申请 GitHub Education，拿到 Pro | ✅ 已完成 | — |
-| 2 | 本地确认 Node 版本，取 22 LTS | 待做 | 0002 |
-| 3 | 建站，装 Butterfly 为 submodule，锁定 commit | 待做 | — |
-| 4 | 配置主题：华丽档 + 移动端降级、暗色、灯箱、菜单五项 | 待做 | — |
-| 5 | 配 R2 + PicGo，上传测试图 | 待做 | 0003 |
-| 6 | 建私有仓库，**命名为 `<username>.github.io`**，配 Secrets | 待做 | 0001 |
-| 7 | 写 Actions 工作流，双触发 + rsync 前置校验 | 待做 | 0002 |
-| 8 | 服务器跑 server-setup.sh，确认 Caddy 规则 | 待做 | — |
-| 9 | 发第一篇文章，跑一遍第六节的验证表 | 待做 | — |
+| 2 | 本地确认 Node 版本，取 22 LTS | ✅ 已完成（2026-08-29，commit 517cd96） | 0002 |
+| 3 | 建站，装 Butterfly 为 submodule，锁定 commit | ✅ 已完成（2026-08-29，commit deb0616，锁定 736a155） | — |
+| 4 | 配置主题：华丽档 + 移动端降级、暗色、灯箱、菜单五项 | ✅ 已完成（2026-08-29，commit ecbc6e6） | — |
+| 5 | 配 R2 + PicGo，上传测试图 | ✅ 已完成（2026-08-29，commit 88501e8；PicGo 环节实际以直传 R2 完成） | 0003 |
+| 6 | 建私有仓库，**命名为 `<username>.github.io`**，配 Secrets | ✅ 已完成 | 0001 |
+| 7 | 写 Actions 工作流，双触发 + rsync 前置校验 | ✅ 已完成（commit 88f74fb 起，经 4 轮 fix 打磨） | 0002 |
+| 8 | 服务器跑 server-setup.sh，确认 Caddy 规则 | ✅ 已完成（2026-09-06 确认 Caddy 于 106.55.47.198:8080 开放；404 的 handle_errors 待加，见验证报告） | — |
+| 9 | 发第一篇文章，跑一遍第六节的验证表 | ✅ 已完成（2026-09-06，见 [验证报告](2026-09-06-verification-report.md)：14 通过 / 1 项境内 404 待服务器配置 / 1 项破坏性演练有意跳过） | — |
 
 **步 6 的命名是关键，别随手起名。** 仓库名决定站点落在根路径还是子路径，起错了后面所有链接都要改一遍（见 4.1）。如果命名为 `<username>.github.io` 后私有 Pages 走不通，退到 `relative_link: true` 的备选方案。
 

@@ -70,3 +70,32 @@ Commit: ecbc6e6（Task 1.3）
 - 备注: 站点 title 与 author 仍是骨架默认值（Hexo / John Doe），设计第八节标注需用户填，本次不代填
 
 Commit: 见下方 git 记录（Task 1.4）
+
+## 2026-09-06 · 补配本地搜索（设计 4.9）
+
+- Tried:   `npm install hexo-generator-searchdb` + `_config.yml` 加 `search` 段（path: search.xml）+ `_config.butterfly.yml` 加 `search.use: local_search`
+- Result:  passed — `public/search.xml` 生成（4.5 KB，含正文），主题注入 `localSearch: {"path":"/search.xml"}`；push 后两入口 search.xml 均 200
+- Convention: **Butterfly 的搜索数据路径读站点 `_config.yml` 的 `config.search.path`**（pug 模板里 `config.root + config.search.path`），改文件名主题会 404；`preload: false` 让索引在点击搜索时才拉取，首页加载零索引开销
+- 顺手修复: front matter 脚手架缺 categories/cover/description（设计 4.9 要求预置），补齐 `scaffolds/post.md` 并复测
+
+Commit: 057f065
+
+## 2026-09-06 · 本地机制验证（设计第六节草稿/原稿/脚手架三项）
+
+- Tried:   草稿双机制实测（`source/_drafts/` vs front matter `draft: true` vs `published: false`）+ `find public` 查原稿泄漏 + `hexo new` 查预置字段
+- Result:  `_drafts/` ✓ 不发布；`published: false` ✓ 不发布；**`draft: true` ✗ 照常发布**（设计 4.8 的说法不成立，已勘误）；原稿零泄漏；脚手架预置已补
+- Convention: **本机 `hexo generate` 不清理已删除文件**——产物里会留上一次构建的残页，本地验证一律先 `hexo clean` 再 generate；Actions 侧全新 checkout 天然不受影响
+- Convention: 验证用无头浏览器（playwright-core + chromium-headless-shell，装在 /tmp 未入仓库）；灯箱测试要先 `scrollIntoView` 等懒加载真图（naturalWidth>10）再点，否则点中 1px 占位图会误判
+
+## 2026-09-06 · 新增 404 页（设计 4.6 Verify 暴露）
+
+- Tried:   实测两入口不存在的路径——境内 Caddy 空 body 404、境外 GitHub 默认页，产物无 404.html
+- Result:  新增 `source/404.html`（自包含、亮暗自适应、零外部请求），push 后境外已用自定义页（HTTP 404 + 页面内容实测确认）；**境内还需在 Caddyfile 加 `handle_errors { rewrite * /404.html; file_server }`**——涉及生产服务器配置变更，等用户确认
+- 状态快照: 验证报告落盘 `docs/plans/2026-09-06-verification-report.md`（16 项：14 通过 / 1 待 Caddy / 1 破坏性演练有意跳过）
+
+Commit: d64aa33 + 本次 docs commit
+
+## 2026-09-06 · 环境备注
+
+- gh CLI 装至 `~/.local/bin/gh`（无 sudo，apt 源方式被密码拦），**未认证**——私有仓库的 Actions 页要 `gh auth login` 一次性授权；本轮部署验证用「新产物落地两入口」替代，不需要认证
+- 剩余待办：境内 Caddy handle_errors、站点身份四项（用户指示暂缓）、观感三选一确认、最终机器决策（服务器 2026-09-28 到期）

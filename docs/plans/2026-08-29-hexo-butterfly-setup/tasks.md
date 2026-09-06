@@ -18,7 +18,7 @@ plan-contract 的默认协议是「每完成一个任务就停下来等用户指
 
 ## 1.1 建站骨架
 
-- [ ] 1.1 初始化站点，锁定 Node 版本
+- [x] 1.1 初始化站点，锁定 Node 版本
   Goal:     得到一个能跑 `hexo server` 的最小站点，依赖版本可复现
   Read:     docs/plans/2026-08-29-hexo-butterfly-blog-design.md:87-97（4.2 本地环境）
             docs/plans/2026-08-29-hexo-butterfly-blog-design.md:98-128（4.3 站点结构与配置）
@@ -36,7 +36,7 @@ plan-contract 的默认协议是「每完成一个任务就停下来等用户指
 
 ## 1.2 装 Butterfly 主题并锁定版本
 
-- [ ] 1.2 以 submodule 方式安装 Butterfly，指向具体 commit
+- [x] 1.2 以 submodule 方式安装 Butterfly，指向具体 commit
   Goal:     站点应用 Butterfly 主题，且版本可复现、升级是显式动作
   Read:     docs/plans/2026-08-29-hexo-butterfly-blog-design.md:193-202（4.8 草稿与版本策略）
             docs/adr/0002-build-in-actions-preview-locally.md（本地 Node 与 Actions 一致的约束）
@@ -54,7 +54,7 @@ plan-contract 的默认协议是「每完成一个任务就停下来等用户指
 
 ## 1.3 配置主题：华丽档全套
 
-- [ ] 1.3 写入 Butterfly 视觉与功能配置
+- [x] 1.3 写入 Butterfly 视觉与功能配置
   Goal:     视觉达到华丽档，菜单与页面开关按设计全开，中文排版启用
   Read:     docs/plans/2026-08-29-hexo-butterfly-blog-design.md:129-150（4.4 华丽档明细）
             docs/plans/2026-08-29-hexo-butterfly-blog-design.md:213-222（4.10 导航与页面开关）
@@ -79,7 +79,7 @@ plan-contract 的默认协议是「每完成一个任务就停下来等用户指
 
 ## 1.4 站点配置与产物校验
 
-- [ ] 1.4 填好 _config.yml 关键字段，校验产物结构
+- [x] 1.4 填好 _config.yml 关键字段，校验产物结构
   Goal:     url/root/permalink/language/timezone 按设计落位，产物结构与根路径部署一致
   Read:     docs/plans/2026-08-29-hexo-butterfly-blog-design.md:77-86（4.1 路径冲突与解法）
             docs/plans/2026-08-29-hexo-butterfly-blog-design.md:98-128（4.3 站点结构与配置）
