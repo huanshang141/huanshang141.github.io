@@ -152,3 +152,13 @@ Commit: f71abcf 后的服务器侧变更
 - 备注:    全部实现零新增图片请求（远山与纸纹都是内嵌 SVG data URI）；印章文字「拙山」取自副标题意象，要改字样只需动 CSS content
 
 Commit: 9a65b2f
+
+## 2026-09-06 · 水墨风格二稿（用户四条修改意见）
+
+- 意见1 首页标题字体: 根因是选择器错——`#site-title` 是 **ID**，首稿 `#site-info .site-title` 从未命中，大标题一直默认黑体粗体。现改 `#site-title` + 马善政毛笔楷书（与副标题一支笔到底），并压 font-weight:400 防合成粗体
+- 意见2 菜单图标: 卷轴(首页)/典册(归档)/翻阅(分类)/书签(标签)/羽笔(关于)，走 menu 配置
+- 意见3 印章: 整体撤除（两处 ::after 删除），hr 墨滴保留
+- 意见4 正文纸纹: #post/#page/卡片铺 alpha .08 的 feTurbulence 纸纹，暗色模式 background-image: none 保持墨面纯净
+- Convention: 引用主题 DOM 前先 grep 构建产物核实真实标记（id vs class 又踩一次）
+
+Commit: ad61ac9
