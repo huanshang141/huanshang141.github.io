@@ -57,14 +57,43 @@ body {
    站名/文章标题/正文标题：霞鹜文楷
    注意：#site-title 是 ID 不是 class（踩过）；字体只有 400 字重，
    必须压掉主题的 bold，否则浏览器合成粗体会毁掉笔触 */
-#site-title,
-#site-subtitle {
+#page-header #site-title {
   font-family: "Ma Shan Zheng", "LXGW WenKai Screen", "KaiTi", serif;
   font-weight: 400;
+  font-size: 3.6em; /* 主题桌面端有条 2.85em 的后置规则，需抬高选择器优先级压住 */
+  letter-spacing: .08em;
 }
 
 #site-subtitle {
+  font-family: "Ma Shan Zheng", "LXGW WenKai Screen", "KaiTi", serif;
+  font-weight: 400;
   font-size: 1.6em;
+  /* 墨迹晕染式浮现：自右向左展开 + 边缘洇开 + 字距收笔，替代打字机 */
+  animation: ink-reveal 2.6s cubic-bezier(.25, .6, .3, 1) both;
+}
+
+@keyframes ink-reveal {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    clip-path: inset(-15% 100% -15% 0);
+    letter-spacing: .5em;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    clip-path: inset(-15% -3% -15% 0);
+    letter-spacing: .14em;
+  }
+}
+
+@media (max-width: 768px) {
+  #page-header #site-title {
+    font-size: 2.6em;
+  }
 }
 
 .nav-site-title .site-name,

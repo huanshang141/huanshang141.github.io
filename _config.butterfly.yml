@@ -42,10 +42,12 @@ fireworks:
   zIndex: 9999
   mobile: false
 
-# ---------- 标题：打字机效果（首页副标题） ----------
+# ---------- 标题：副标题出现方式 ----------
+# 打字机（逐字+光标）是终端感，与水墨不合——改为 inkwash-theme.css 的
+# 「墨迹晕染」浮现动画（clip-path 展开 + 模糊收笔 + 字距收紧），effect 关闭
 subtitle:
   enable: true
-  effect: true
+  effect: false
   source: false
   sub:
     - 拙山尽，抑或拙山尽起
@@ -137,13 +139,14 @@ hr_icon:
 inject:
   head:
     - <link rel="stylesheet" href="/css/cjk-typography.css">
+    # pace 进度条样式必须排在 inkwash-theme.css 之前，
+    # 否则主题默认蓝的 .pace-progress 会盖掉墨绿覆盖（后加载者胜）
+    - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/themes/blue/pace-theme-minimal.min.css">
     - <link rel="stylesheet" href="/css/inkwash-theme.css">
     # 书法字体（按 unicode-range 分片，只加载页面用到的字形分片）
     # 霞鹜文楷屏显版：站名与标题；马善政毛笔楷书：首屏副标题
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css">
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5.2.5/400.css">
-    # pace 进度条样式（配合 preloader 全屏动画）
-    - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/themes/blue/pace-theme-minimal.min.css">
   bottom:
     # pace 进度条脚本
     - <script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script>
