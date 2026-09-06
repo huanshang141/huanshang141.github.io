@@ -90,6 +90,14 @@ updated_option: 'date'
 per_page: 6
 pagination_dir: page
 
+# 本地搜索（设计 4.9：构建期生成索引 JSON/XML，前端 Fuse.js 查询，零外部依赖）
+# path 被 Butterfly 主题读取（config.search.path），改了名字主题会 404
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
+
 # RSS（设计 4.10：RSS 开关全开，hexo-generator-feed）
 feed:
   type: atom

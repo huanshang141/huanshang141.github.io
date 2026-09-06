@@ -73,6 +73,20 @@ code_blocks:
   language: true
   shrink: false # 提供折叠按钮，默认展开
 
+# ---------- 本地搜索（设计 4.9：后端 Fuse.js，零外部依赖） ----------
+# 索引由 hexo-generator-searchdb 在构建期生成（站点 _config.yml 的 search 段）
+# 中文为子串匹配（无分词），个人博客体量下可接受（设计 4.9 已知取舍）
+search:
+  use: local_search
+  placeholder:
+  local_search:
+    preload: false # 首页加载不预取索引，点击搜索时才拉 search.xml
+    top_n_per_article: 1
+    unescape: false
+    pagination:
+      enable: false
+      hitsPerPage: 8
+
 # ---------- 中文排版三件套（设计 4.11） ----------
 # CSS 写在站点 source/css/，经 inject 引入；不进主题目录
 inject:
