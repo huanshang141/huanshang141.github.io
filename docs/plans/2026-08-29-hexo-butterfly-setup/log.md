@@ -140,3 +140,15 @@ Commit: 3078b36
 - 用户侧一次性动作: Ctrl+F5 强刷一次，清掉已缓存的旧 CSS
 
 Commit: f71abcf 后的服务器侧变更
+
+## 2026-09-06 · 水墨风格落位（方案 1b/二/三/四/5a/5c，用户点名"不找图片素材"）
+
+- Tried:   淡墨远山 hero（内嵌 SVG 三层山影 + 雾气渐变）、宣纸底 #f5f1e8 + feTurbulence 纸纹（data URI）、霞鹜文楷（标题/站名）+ 马善政（副标题打字机）、朱砂白文印「拙山」（.author-info-name/.copyright 的 ::after，纯 CSS）、hr 图标换墨滴 \f043、关彩带、首行缩进 2em + 两端对齐
+- Result:  passed — 本地亮暗五张截图审稿通过；线上 hero 底色 rgb(44,95,82)、副标题 computed font = Ma Shan Zheng、CI 全绿
+- 坑 1:    **fontsource 中文字体的 index.css 只含拉丁子集**（unicode-range 只有标点区），中文字形在 400.css 的 92 个分片里——必须链 400.css
+- 坑 2:    **lxgw-wenkai-screen-webfont 的 style.css 只是四个 @import**，直接链 lxgwwenkaiscreen.css 省跳转；family 名为 'LXGW WenKai Screen'
+- 坑 3:    **Butterfly 正文容器是 #article-container 不是 .post-content**——首行缩进第一次写错选择器静默失效，靠 computed style 复查抓出
+- Convention: 每加一类视觉改动，用 getComputedStyle 断言实际生效值（背景色/字体/text-indent），不靠目测截图下结论
+- 备注:    全部实现零新增图片请求（远山与纸纹都是内嵌 SVG data URI）；印章文字「拙山」取自副标题意象，要改字样只需动 CSS content
+
+Commit: 9a65b2f
