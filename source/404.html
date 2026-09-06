@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 页面不存在</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { color-scheme: light dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f4f6f8;
+    color: #363636;
+    text-align: center;
+    padding: 24px;
+  }
+  .code {
+    font-size: clamp(72px, 18vw, 140px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: #4a89dc;
+  }
+  h1 { font-size: 20px; margin: 16px 0 8px; font-weight: 600; }
+  p  { font-size: 14px; opacity: 0.7; margin-bottom: 28px; }
+  a {
+    display: inline-block;
+    margin: 0 8px;
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    text-decoration: none;
+    color: #fff;
+    background: #4a89dc;
+  }
+  a.ghost { color: #4a89dc; background: transparent; border: 1px solid currentColor; }
+  a:hover { opacity: 0.85; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1b1c20; color: #d6d6d6; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="code">404</div>
+  <h1>页面不存在</h1>
+  <p>地址可能输错了，或者文章还没有写出来。</p>
+  <a href="/">返回首页</a>
+  <a class="ghost" href="/archives/">翻翻归档</a>
+</main>
+</body>
+</html>
