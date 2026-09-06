@@ -128,3 +128,15 @@ Commit: 2a1bdd4
 - 备注:    暗色按钮 hover 顺手改朱砂（原为灰）；亮色标题由蓝黑 #1F2D3D 转墨绿黑 #2c3833
 
 Commit: 3078b36
+
+## 2026-09-06 · 「配色没生效」排查 → 根因是浏览器缓存，Caddy 缓存策略重建
+
+- 现象:   用户反馈新配色看不到；但 gh 确认 Deploy success、两入口 CSS 实测含新主色 47 处、全新无缓存的无头浏览器实测 hero 为 rgb(44,95,82)
+- 根因:   **主题静态资源版本号写死为 `?v=5.7.1.260810`（主题版本，不随部署变化）**，而 Caddy 此前不发任何 Cache-Control → 浏览器按启发式策略（Last-Modified 的 10%）把旧 CSS 当新鲜，连回源校验都不做
+- 修复:   Caddyfile 缓存策略重建——图片/字体/媒体 `public, max-age=604800`；其余一切（HTML 页面/CSS/JS/XML）`no-cache, must-revalidate`（ETag 协商，命中 304 极廉价）。两类用互斥 matcher 表达（同名 header 直接覆盖顺序不可靠，踩过一次）
+- 代价:   HTML 页面每次导航多一个 304 协商请求，本站体量下可忽略；换来「push 即全网可见」
+- 坑:     Caddy 的 `path *.html` 匹配的是 URL 不是磁盘文件——Hexo pretty URL（/、/posts/x/）不带 .html 扩展名，必须用反向 matcher 排除资产类型
+- 备注:   境外 GitHub Pages 走 Fastly，CSS max-age=600（10 分钟内自愈），平台行为不可配；备份 Caddyfile.bak-20260906-cache
+- 用户侧一次性动作: Ctrl+F5 强刷一次，清掉已缓存的旧 CSS
+
+Commit: f71abcf 后的服务器侧变更
