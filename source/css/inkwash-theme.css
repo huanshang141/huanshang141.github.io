@@ -1,0 +1,47 @@
+/* ============================================================
+   墨卷主题 · 墨绿 × 青瓷 × 朱砂红（取自角色设定配色）
+   职责划分：
+   - 亮色主色系 → _config.butterfly.yml 的 theme_color 块（配置层）
+   - 本文件     → 标题墨色调（亮色微调）+ 暗色整套墨绿灰阶
+   只覆盖 CSS 变量，不修改 themes/butterfly/ 下任何文件（铁律）
+   本文件经 inject.head 引入，加载顺序在 /css/index.css 之后，
+   同名变量以后者覆盖前者
+   ============================================================ */
+
+/* ---------- 亮色微调：标题转墨绿黑，替代默认的蓝黑 ---------- */
+:root {
+  --text-highlight-color: #2c3833;
+}
+
+/* ---------- pace 进度条：主题默认蓝改青瓷 ---------- */
+.pace .pace-progress {
+  background: #4fa98d;
+}
+
+/* ---------- 暗色：松烟墨底的绿灰阶，替代主题写死的纯灰 #121212 家族 ---------- */
+[data-theme='dark'] {
+  --global-bg: #0d1210;                      /* 页面底：比卡片深一层的墨夜 */
+  --card-bg: #141b18;                        /* 卡片/侧栏：带绿意的墨面 */
+  --sidebar-bg: #141b18;
+  --sidebar-menu-bg: #1a231f;
+  --search-bg: #121816;
+  --search-input-color: rgba(228, 238, 233, .75);
+  --search-a-color: rgba(228, 238, 233, .75);
+  --btn-bg: #1a231f;
+  --btn-hover-color: #c74634;                /* 暗色按钮 hover：朱砂点缀 */
+  --btn-color: rgba(228, 238, 233, .78);
+  --font-color: rgba(226, 236, 231, .78);    /* 正文：带青的透明白 */
+  --text-highlight-color: rgba(233, 241, 237, .92);
+  --white: rgba(255, 255, 255, .9);
+  --hr-border: rgba(122, 169, 155, .32);
+  --hr-before-color: rgba(122, 169, 155, .55);
+  --light-grey: rgba(228, 238, 233, .7);
+  --dark-grey: rgba(228, 238, 233, .38);
+  --card-meta: #8fa39a;                      /* 日期等 meta：青灰 */
+  --blockquote-color: rgba(226, 236, 231, .7);
+  --blockquote-bg: rgba(79, 169, 141, .09);  /* 引用底：青瓷 9% */
+  --toc-link-color: rgba(226, 236, 231, .6);
+  --scrollbar-color: #2c5f52;                /* 暗色滚动条也走墨绿 */
+  --card-box-shadow: 0 3px 8px 6px rgba(0, 0, 0, .22);
+  --card-hover-box-shadow: 0 3px 8px 6px rgba(0, 0, 0, .3);
+}

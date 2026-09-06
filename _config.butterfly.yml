@@ -100,11 +100,34 @@ search:
       enable: false
       hitsPerPage: 8
 
+# ---------- 主题色（取自角色设定的三色体系：墨绿 × 青瓷 × 朱砂红） ----------
+# 墨绿 #2C5F52 = 主色（hero/按钮/滚动条/hr）；青瓷 #4FA98D = 次级（toc）；
+# 朱砂 #C74634 = 点缀（分页/hover/选中/代码字）。暗色面板的墨绿灰阶在
+# source/css/inkwash-theme.css（inject 引入），主题写死的 #121212 纯灰家族由其接管
+theme_color:
+  enable: true
+  main: "#2C5F52"
+  paginator: "#C74634"
+  button_hover: "#C74634"
+  text_selection: "#C74634"
+  link_color: "#8A9A93"
+  meta_color: "#858B85"
+  hr_color: "#5F8D7C"
+  code_foreground: "#C74634"
+  code_background: "rgba(44, 95, 82, .07)"
+  toc_color: "#4FA98D"
+  blockquote_padding_color: "#2C5F52"
+  blockquote_background_color: "#2C5F52"
+  scrollbar_color: "#2C5F52"
+  meta_theme_color_light: "#f6f8f7"
+  meta_theme_color_dark: "#0d1210"
+
 # ---------- 中文排版三件套（设计 4.11） ----------
 # CSS 写在站点 source/css/，经 inject 引入；不进主题目录
 inject:
   head:
     - <link rel="stylesheet" href="/css/cjk-typography.css">
+    - <link rel="stylesheet" href="/css/inkwash-theme.css">
     # pace 进度条样式（配合 preloader 全屏动画）
     - <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/themes/blue/pace-theme-minimal.min.css">
   bottom:
