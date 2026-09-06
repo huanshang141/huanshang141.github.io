@@ -99,3 +99,11 @@ Commit: d64aa33 + 本次 docs commit
 
 - gh CLI 装至 `~/.local/bin/gh`（无 sudo，apt 源方式被密码拦），**未认证**——私有仓库的 Actions 页要 `gh auth login` 一次性授权；本轮部署验证用「新产物落地两入口」替代，不需要认证
 - 剩余待办：境内 Caddy handle_errors、站点身份四项（用户指示暂缓）、观感三选一确认、最终机器决策（服务器 2026-09-28 到期）
+
+## 2026-09-06 · 境内 404 闭环（服务器 Caddy handle_errors）
+
+- Tried:   用户提供部署私钥（保存于 ~/.ssh/tencent_deploy_key，600 权限，**刻意不入 git 跟踪树**）→ SSH 登录 ubuntu@106.55.47.198 → 备份 Caddyfile → `:8080` 块内追加 `handle_errors { rewrite * /404.html; file_server }` → `caddy validate` 通过 → `systemctl reload caddy`
+- Result:  passed — `/no-such-page-xyz/` 返回 HTTP 404 且 body 为自定义 404 页；首页 200 正常；caddy 服务 active。原配置备份在服务器 `/etc/caddy/Caddyfile.bak-20260906`
+- 事实修正: **实际 web 根目录是 /home/ubuntu/www/blog，不是设计文档写的 /opt/site/public**（REMOTE_DIR Secret 的实际值）——设计文档架构图已勘误
+- Convention: 服务器侧改动一律先备份原文件（带日期后缀）、`caddy validate` 通过再 reload、改完立即 curl 双验证（错误路径 + 首页不回归）
+- 状态快照: 验证表 16 项 → **15 项通过**，仅剩 Actions 破坏性演练一项有意跳过；今日三次 Deploy 工作流经 gh CLI 确认全部 success

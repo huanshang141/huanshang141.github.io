@@ -56,7 +56,7 @@
     │
     └──► rsync over SSH（境内）
               ▼
-         腾讯云 /opt/site/public → Caddy :8080
+         腾讯云 $REMOTE_DIR（实际为 /home/ubuntu/www/blog）→ Caddy :8080
 ```
 
 **这个结构满足了三条约束。** 内容原稿始终在本地；服务器只有构建产物，到期即弃；构建只有一处，两边产物字节级一致，不存在版本漂移。
@@ -327,7 +327,7 @@ pre, code, kbd, samp {
 | 5 | 配 R2 + PicGo，上传测试图 | ✅ 已完成（2026-08-29，commit 88501e8；PicGo 环节实际以直传 R2 完成） | 0003 |
 | 6 | 建私有仓库，**命名为 `<username>.github.io`**，配 Secrets | ✅ 已完成 | 0001 |
 | 7 | 写 Actions 工作流，双触发 + rsync 前置校验 | ✅ 已完成（commit 88f74fb 起，经 4 轮 fix 打磨） | 0002 |
-| 8 | 服务器跑 server-setup.sh，确认 Caddy 规则 | ✅ 已完成（2026-09-06 确认 Caddy 于 106.55.47.198:8080 开放；404 的 handle_errors 待加，见验证报告） | — |
+| 8 | 服务器跑 server-setup.sh，确认 Caddy 规则 | ✅ 已完成（2026-09-06 确认 Caddy 于 106.55.47.198:8080 开放，web 根目录 /home/ubuntu/www/blog；404 handle_errors 已加并实测通过） | — |
 | 9 | 发第一篇文章，跑一遍第六节的验证表 | ✅ 已完成（2026-09-06，见 [验证报告](2026-09-06-verification-report.md)：14 通过 / 1 项境内 404 待服务器配置 / 1 项破坏性演练有意跳过） | — |
 
 **步 6 的命名是关键，别随手起名。** 仓库名决定站点落在根路径还是子路径，起错了后面所有链接都要改一遍（见 4.1）。如果命名为 `<username>.github.io` 后私有 Pages 走不通，退到 `relative_link: true` 的备选方案。

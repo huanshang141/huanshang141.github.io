@@ -5,6 +5,7 @@
 工具：curl（端点可达性）、Playwright chromium-headless-shell（渲染与交互）、hexo CLI（本地机制）
 
 **结论：验证表 16 项，通过 14 项；1 项境内 404 待服务器侧配置；1 项（Actions 破坏性演练）有意未执行。**
+> **闭环（2026-09-06 当日）：** 遗留项 1 已由用户授权后修复——登录服务器在 Caddyfile 加 `handle_errors` 段并 reload，境内 404 实测返回自定义页（HTTP 404 + 「页面不存在」），首页 200 不受影响。当前为 **15 项通过**。Actions 三次 Deploy 运行（057f065 / d64aa33 / ae106d4）经 gh CLI 确认全部 success。
 
 ## 一、逐项结果
 
@@ -38,13 +39,7 @@
 
 ## 三、遗留待办（不阻塞当前入口使用）
 
-1. **境内 404 自定义页**：Caddy 需要加 `handle_errors` 段把 404 重写到 `/404.html`（文件已随产物 rsync 到服务器，只差 Caddy 配置一行段）。涉及生产服务器配置变更，待用户确认后执行：
-   ```
-   handle_errors {
-       rewrite * /404.html
-       file_server
-   }
-   ```
+1. ~~**境内 404 自定义页**~~ ✅ **已修复（2026-09-06）**：登录服务器（ubuntu@106.55.47.198）在 `/etc/caddy/Caddyfile` 的 `:8080` 块内追加 `handle_errors` 段，`caddy validate` 通过后 `systemctl reload caddy`。实测：`/no-such-page-xyz/` 返回 HTTP 404 且 body 为自定义页；首页 200 正常。原配置备份于服务器 `/etc/caddy/Caddyfile.bak-20260906`。实际 web 根目录为 `/home/ubuntu/www/blog`（设计文档写的 `/opt/site/public` 与实际不符，已勘误）。
 2. **站点身份字段**（title/author/副标题/关于页）：按用户指示暂缓。
 3. **观感三选一的最终确认**（灯箱 medium_zoom、烟花、darker 高亮）：均已生效，设计第八节留待用户看到实际效果后调整。
 4. **服务器 2026-09-28 到期**：最终机器位置决策窗口已到（设计第八节 D-14 = 9 月中旬）。
