@@ -107,3 +107,13 @@ Commit: d64aa33 + 本次 docs commit
 - 事实修正: **实际 web 根目录是 /home/ubuntu/www/blog，不是设计文档写的 /opt/site/public**（REMOTE_DIR Secret 的实际值）——设计文档架构图已勘误
 - Convention: 服务器侧改动一律先备份原文件（带日期后缀）、`caddy validate` 通过再 reload、改完立即 curl 双验证（错误路径 + 首页不回归）
 - 状态快照: 验证表 16 项 → **15 项通过**，仅剩 Actions 破坏性演练一项有意跳过；今日三次 Deploy 工作流经 gh CLI 确认全部 success
+
+## 2026-09-06 · 站点身份落位 + 两项决策关闭
+
+- Tried:   按用户口述填身份字段：title 某张画卷、author singer、副标题「拙山尽，抑或拙山尽起」、头像、GitHub 社交链接；关于页/公告/description 用户定暂空/不变
+- Result:  passed — 本地产物六项全中（<title>、副标题、头像 URL、social、Follow Me、页脚 By singer）；push 后境内一轮轮询即落地，无头浏览器截图确认侧栏头像正常渲染
+- 坑:      **用户给的头像 URL 是 `*.r2.cloudflarestorage.com`（S3 API 端点，匿名 GET 返回 400 Authorization）**——同一 key 在公开交付域名 `pub-*.r2.dev` 上实测 200，改用之。往后凡是要在页面里引用的 R2 图，一律用 pub- 域名
+- 决策记录: 最终机器位置关闭（用户判断：部署全自动，换机只改 SSH_HOST/REMOTE_DIR 两个 Secret + 重装 Caddy，无需提前决策）；域名关闭（IP 直访）。设计第八节表已同步
+- 待评估:  灯箱/烟花/代码高亮三项维持「先取其一」现状——用户指出当前无含代码块的文章，darker 高亮主题实际无从看到；烟花为点击触发，非点击不知其存在
+
+Commit: 2a1bdd4
