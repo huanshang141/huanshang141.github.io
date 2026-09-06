@@ -5,12 +5,13 @@
 # ============================================================
 
 # ---------- 导航菜单（设计 4.10：五项，友链不加） ----------
+# 图标取书卷意象：卷轴/典册/翻阅/书签/羽笔（2026-09-06 二稿）
 menu:
-  首页: / || fas fa-home
-  归档: /archives/ || fas fa-archive
-  分类: /categories/ || fas fa-folder-open
-  标签: /tags/ || fas fa-tags
-  关于: /about/ || fas fa-address-card
+  首页: / || fas fa-scroll
+  归档: /archives/ || fas fa-book
+  分类: /categories/ || fas fa-book-open
+  标签: /tags/ || fas fa-bookmark
+  关于: /about/ || fas fa-feather-pointed
 
 # ---------- 布局：卡片式、圆角、双栏（设计 4.4） ----------
 index_layout: 3 # 封面与信息左右交替的卡片式

@@ -21,6 +21,21 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .36 0 0 0 0 .33 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E");
 }
 
+/* 卡片与文章纸面也铺纸纹（比 body 略明显），亮色专属；暗色墨面保持纯净 */
+#post,
+#page,
+#recent-posts .recent-post-item,
+#aside-content .card-widget {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .34 0 0 0 0 .28 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+[data-theme='dark'] #post,
+[data-theme='dark'] #page,
+[data-theme='dark'] #recent-posts .recent-post-item,
+[data-theme='dark'] #aside-content .card-widget {
+  background-image: none;
+}
+
 /* ---------- pace 进度条：主题默认蓝改青瓷 ---------- */
 .pace .pace-progress {
   background: #4fa98d;
@@ -38,11 +53,21 @@ body {
 }
 
 /* ---------- 书法字体 ----------
-   站名/首屏标题/文章标题/正文标题：霞鹜文楷（开源 OFL，分片加载）
-   首屏副标题打字机：马善政毛笔楷书
-   正文保持系统字体（可读性与带宽） */
-#site-name .nav-site-title,
-#site-info .site-title,
+   首屏大标题/副标题打字机：马善政毛笔楷书（一支笔写到底）
+   站名/文章标题/正文标题：霞鹜文楷
+   注意：#site-title 是 ID 不是 class（踩过）；字体只有 400 字重，
+   必须压掉主题的 bold，否则浏览器合成粗体会毁掉笔触 */
+#site-title,
+#site-subtitle {
+  font-family: "Ma Shan Zheng", "LXGW WenKai Screen", "KaiTi", serif;
+  font-weight: 400;
+}
+
+#site-subtitle {
+  font-size: 1.6em;
+}
+
+.nav-site-title .site-name,
 .article-title,
 .post-title,
 .post-content h1,
@@ -51,53 +76,7 @@ body {
 .post-content h4,
 .post-content h5 {
   font-family: "LXGW WenKai Screen", "PingFang SC", "Microsoft YaHei", serif;
-}
-
-#site-subtitle {
-  font-family: "Ma Shan Zheng", "LXGW WenKai Screen", "KaiTi", serif;
-  font-size: 1.6em;
-}
-
-/* ---------- 印章落款（朱砂白文「拙山」，纯 CSS，零资源） ---------- */
-/* 侧栏作者名旁 */
-.author-info-name::after {
-  content: "拙山";
-  display: inline-block;
-  width: 1.35em;
-  margin-left: 10px;
-  padding: 5px 2px;
-  background: #b03a2a;
-  color: #f3ede1;
-  font-family: "LXGW WenKai Screen", "KaiTi", serif;
-  font-size: 13px;
-  line-height: 1.15;
-  text-align: center;
-  word-break: break-all; /* 宽度压到单字，两字竖排成印 */
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1.5px rgba(243, 237, 225, .5);
-  transform: rotate(4deg);
-  vertical-align: middle;
-}
-
-/* 页脚版权旁的小印 */
-#footer .copyright::after {
-  content: "拙山";
-  display: inline-block;
-  width: 1.3em;
-  margin-left: 8px;
-  padding: 3px 2px;
-  background: #b03a2a;
-  color: #f3ede1;
-  font-family: "LXGW WenKai Screen", "KaiTi", serif;
-  font-size: 11px;
-  line-height: 1.15;
-  text-align: center;
-  word-break: break-all;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgba(243, 237, 225, .5);
-  transform: rotate(-4deg);
-  vertical-align: middle;
-  opacity: .85;
+  font-weight: 400;
 }
 
 /* ---------- 书版排版：段落首行缩进两字符（两端对齐走 text_align_justify 配置） ---------- */
