@@ -162,3 +162,17 @@ Commit: 9a65b2f
 - Convention: 引用主题 DOM 前先 grep 构建产物核实真实标记（id vs class 又踩一次）
 
 Commit: ad61ac9
+
+## 2026-09-06 · 水墨风格三稿（副标题浮现方式 / 标题字号 / 站名更名）
+
+- 意见1: 打字机与水墨气质不合 → effect: false 关闭，改「墨迹晕染」浮现：
+  clip-path inset 自右向左展开 + blur(10px)→0 洇边 + letter-spacing .5em→.14em 收笔，
+  2.6s cubic-bezier 缓出，纯 CSS 无 JS。备选方案（逐字晕染需拆字 JS、卷轴展开已并入本方案）未采用
+- 意见2: 标题 1.85em → 3.6em。**主题桌面端另有 2.85em 后置规则，等特异性下靠源顺序本应我方胜出，
+  实测却被压住（computed 39.9px = 2.85×14）——以 #page-header #site-title 抬优先级解决**。
+  教训：字体字号这类覆盖，改完必须读 computed 值，不能只看"规则写了"
+- 意见3: 站名 某张画卷 → 画卷之内（_config.yml title，tab/导航/页脚/RSS/搜索全链路生效）
+- 顺手修: inject 里 pace 主题 CSS 原排在 inkwash 之后，进度条加载瞬间是蓝色——
+  调整顺序后青瓷覆盖生效（computed rgb(79,169,141) 实证）
+
+Commit: 待填（本次）
