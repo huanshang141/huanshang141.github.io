@@ -117,3 +117,14 @@ Commit: d64aa33 + 本次 docs commit
 - 待评估:  灯箱/烟花/代码高亮三项维持「先取其一」现状——用户指出当前无含代码块的文章，darker 高亮主题实际无从看到；烟花为点击触发，非点击不知其存在
 
 Commit: 2a1bdd4
+
+## 2026-09-06 · 墨卷配色落位（替代原厂蓝）
+
+- Tried:   以用户提供角色设定图（墨绿/青瓷/朱砂/水墨黑灰）提取三色体系 → `theme_color` 配置块 15 键 + 新增 `source/css/inkwash-theme.css`（inject.head 引入）
+- Result:  passed — 本地亮暗四张截图审色通过后推送；编译产物含 #2c5f52 ×47 处、#c74634 ×7、#4fa98d ×1
+- 色板:    墨绿 #2C5F52（主色：hero/按钮/滚动条/hr/引用）、青瓷 #4FA98D（次级：toc/pace 进度条）、朱砂 #C74634（点缀：分页/hover/选中/代码字）、墨灰 #858B85/#8A9A93（meta/链接）
+- Convention: **主色系走 theme_color 配置块，暗色面板灰阶走站点 CSS 覆盖**——主题暗色写死 #121212 纯灰家族不随主色联动，绿灰阶（--card-bg: #141b18 等）必须在 [data-theme=dark] 下以同名变量接管；inject 的 CSS 加载顺序在 index.css 之后，天然胜出
+- 坑:      `pkill -f "hexo server"` 会连自己的 shell 一起杀（命令行里含同串），停本地服务用 `fuser -k <port>/tcp`
+- 备注:    暗色按钮 hover 顺手改朱砂（原为灰）；亮色标题由蓝黑 #1F2D3D 转墨绿黑 #2c3833
+
+Commit: 3078b36
